@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Track Apple Music rankings across 15 markets and worldwide views for YouTube's popular music videos in Korea.">
+<title>K-Music Monitor · Timothy Hyunkyu Kim</title>
+<link href="/monitor/monitor.css" rel="stylesheet">
+<script type="module" src="/monitor/monitor.mjs"></script></head>
+<body>
+<header><div class="wrap top">
+  <div class="wordmark"><svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#86efcc"/><path d="M9 18v6m6-12v18m6-23v28m6-21v14m6-10v6" fill="none" stroke="#103834" stroke-width="3.5" stroke-linecap="round"/></svg><h1>K-Music Monitor</h1></div>
+  <nav><a href="/#projects/k-music-monitor" id="home">Portfolio</a><button type="button" id="lang">한국어</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="toolbar">
+    <span id="stamp" role="status"></span>
+    <button type="button" id="refresh">↻ Refresh</button>
+  </div>
+  <div class="mobile"><button id="tab-a" aria-pressed="true">Apple Music</button><button id="tab-y" aria-pressed="false">YouTube</button></div>
+  <div class="grid">
+    <section id="apple">
+      <div class="heading"><h2><span class="applelogo" aria-hidden="true">♫</span>Apple Music</h2><select id="market" aria-label="Market"></select></div>
+      <p class="hint" id="a-caption"></p>
+      <div id="a-detail" class="focus"></div>
+      <div class="tools"><strong id="a-title"></strong><input type="search" id="a-search" maxlength="120"></div>
+      <div id="a-list" class="list"></div>
+      <button class="more" id="a-more" hidden></button>
+      <p class="hint source" id="a-source"></p>
+    </section>
+    <section id="yt">
+      <div class="heading"><h2><span class="ytlogo" aria-hidden="true"></span>YouTube</h2><a id="yt-link" href="https://charts.youtube.com/charts/TopVideos/kr/daily" target="_blank" rel="noopener noreferrer"></a></div>
+      <p class="hint" id="y-caption"></p>
+      <div id="y-detail" class="focus"></div>
+      <div class="tools"><select id="sort" aria-label="Sort"></select><input type="search" id="y-search" maxlength="120"></div>
+      <div id="y-list" class="list"></div>
+      <button class="more" id="y-more" hidden></button>
+      <p class="hint source" id="y-source"></p>
+    </section>
+  </div>
+  <details id="personal"><summary id="personal-label"></summary><div id="geo"></div></details>
+  <details><summary id="about-label"></summary><div id="about"></div></details>
+</main>
+<footer class="wrap"><a href="/">Timothy Hyunkyu Kim</a><a href="https://github.com/flyingkimchi39/k-music-monitor" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+</body></html>
