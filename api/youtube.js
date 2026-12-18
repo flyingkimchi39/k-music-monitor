@@ -36,6 +36,7 @@ export default async function handler(req, res) {
     const KEY = process.env.YOUTUBE_API_KEY;
     const isChart = !['channel','uploadsPlaylist','playlist','thumb'].some(k=>req.query[k]);
     async function chartFallback(reason) {
+        res.setHeader('X-Chart-Upstream',reason);
         // Restrict the fallback to the old v10 deployment, never back to itself.
         if (req.headers?.host === 'k-music-monitorv10.vercel.app') {
             try {
@@ -116,7 +117,14 @@ export default async function handler(req, res) {
             `${YT_BASE}/videos?part=snippet,statistics&chart=mostPopular&regionCode=KR&videoCategoryId=10&maxResults=50&key=${KEY}`
         );
         const sd = await sr.json();
-        if (!sr.ok || !sd.items?.length) return chartFallback(sr.ok ? 'empty_chart' : 'youtube_http_'+sr.status);
+        if (!sr.ok || !sd.items?.length) {
+            // Only fixed service status labels. Never relay provider messages or credentials.
+            const labels=new Set(['API_KEY_INVALID','API_KEY_SERVICE_BLOCKED','API_KEY_IP_ADDRESS_BLOCKED',
+                'API_KEY_HTTP_REFERRER_BLOCKED','SERVICE_DISABLED','CONSUMER_INVALID','ACCESS_TOKEN_SCOPE_INSUFFICIENT',
+                'quotaExceeded','dailyLimitExceeded','rateLimitExceeded','keyInvalid','accessNotConfigured','forbidden']);
+            const label=[...(sd.error?.details||[]),...(sd.error?.errors||[])].map(x=>x?.reason).find(r=>labels.has(r));
+            return chartFallback(sr.ok ? 'empty_chart' : 'youtube_http_'+sr.status+(label?'_'+label:''));
+        }
 
         const chart = sd.items.map((item, idx) => {
             const v = parseInt(item.statistics?.viewCount    || 0);

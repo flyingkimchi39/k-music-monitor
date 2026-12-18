@@ -1063,6 +1063,11 @@ async function runSearch() {
         const data = await res.json();
         if (data.error) throw new Error(data.error);
 
+        // The new chart has no risk model. Never convert missing scores to a percentage.
+        if (data.source === 'monitor-v4') {
+            location.replace('https://timothykim.network/music?lang=ko');
+            return;
+        }
         PREV_50 = [...TOP_50];
 
         TOP_50 = (data.chart || []).map((item, idx) => ({

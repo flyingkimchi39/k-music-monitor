@@ -11,7 +11,7 @@ The dashboard compares Apple Music chart positions across 15 countries and track
 
 ## Code
 
-The original Vercel dashboard remains at the repository root. The current implementation is in [v4](v4), mirrored from the portfolio deployment. Copy the v4 app and public directories into a Next.js App Router project with @vercel/functions 4.0.4. Serve /monitor/index.html or rewrite /music to it. The /api/music handler accepts feed=apple and feed=youtube. There are no client secrets.
+The original source remains at the repository root. The v10 homepage redirects to the Korean dashboard. Its legacy API returns the new feed if its own data source fails. The current implementation is in [v4](v4), mirrored from the portfolio deployment. Copy the v4 app and public directories into a Next.js App Router project with @vercel/functions 4.0.4. Serve /monitor/index.html or rewrite /music to it. The /api/music handler accepts feed=apple and feed=youtube. There are no client secrets.
 
 Run the observation and CSV tests with Node 22 or newer.
 

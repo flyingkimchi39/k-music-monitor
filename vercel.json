@@ -1,11 +1,30 @@
 {
   "version": 2,
   "builds": [
-    { "src": "api/youtube.js", "use": "@vercel/node" },
-    { "src": "index.html", "use": "@vercel/static" }
+    {
+      "src": "api/youtube.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    }
   ],
   "routes": [
-    { "src": "/api/youtube", "dest": "/api/youtube.js" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    {
+      "src": "^/$",
+      "headers": {
+        "Location": "https://timothykim.network/music?lang=ko"
+      },
+      "status": 307
+    },
+    {
+      "src": "/api/youtube",
+      "dest": "/api/youtube.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
   ]
 }
